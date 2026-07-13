@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineRadar // Movie Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ⚡ Dynamic Cursor Halo Tracker -->
+    <div id="cursor-glow"></div>
+
+    <!-- 🎬 Main Container App Shell -->
+    <div class="store-container">
+
+        <h1>CineRadar</h1>
+
+        <div class="search-box">
+            <input id="movieName" placeholder="Enter movie title..." autocomplete="off">
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <p id="status"></p>
+
+        <!-- 🍿 Movie Bento Card Layout -->
+        <div id="movie" class="movie-card">
+            
+            <div class="poster-wrapper">
+                <img id="poster" src="" alt="Movie Poster Display">
+            </div>
+
+            <div class="movie-details">
+                <h2 id="title">Movie Title Node</h2>
+                
+                <div class="badge-row">
+                    <span id="year">----</span>
+                    <span id="runtime">-- min</span>
+                    <span id="language">--</span>
+                </div>
+
+                <div id="genre" class="genre-pill">Genre</div>
+                
+                <div id="rating" class="rating-badge">⭐ 0.0</div>
+
+                <div class="plot-box">
+                    <h3>Abstract Synopsis</h3>
+                    <p id="plot">Execute a query lookup inside the console search bar above to stream public cinematic metadata records from the cloud terminal core.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

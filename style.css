@@ -1,0 +1,352 @@
+/* ==========================================================================
+   1. COLOR DESIGN SYSTEM & VARIABLES (Cinematic Cyberpunk Slate)
+   ========================================================================== */
+:root {
+    --bg-main: #040712;        /* Dark theater screening black */
+    --bg-surface: rgba(15, 23, 42, 0.5); /* Glassmorphism dashboard container */
+    --bg-card: #0f172a;        /* High-density inner plate fill */
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-hover: rgba(244, 63, 94, 0.3); /* Rose neon interactive focus highlight */
+    
+    /* Branding Accent Tones */
+    --accent-neon: #f43f5e;    /* Cyber rose primary trigger color */
+    --accent-cyan: #38bdf8;    /* Tech sky blue metadata highlight */
+    --accent-star: #fbbf24;    /* Luminous gold for movie rating stars */
+    
+    /* Typography Palette */
+    --text-primary: #f8fafc;   /* Crisp maximum visibility layout text layers */
+    --text-muted: #64748b;     /* Balanced slate neutral for content details */
+    
+    /* Global Micro-Interaction Timings */
+    --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base structural resets */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 60px 24px;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Atmospheric ambient background animation overlay grid */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image: 
+        radial-gradient(rgba(244, 63, 94, 0.015) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    background: radial-gradient(circle at 50% 30%, rgba(244, 63, 94, 0.08) 0%, transparent 60%);
+}
+
+/* Neon Cursor Halo Follower */
+#cursor-glow {
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(244, 63, 94, 0.05) 0%, transparent 70%);
+    pointer-events: none; /* Clicks bypass the layer elements smoothly */
+    z-index: -1;
+    transform: translate(-50%, -50%);
+    left: -300px;
+    top: -300px;
+    will-change: left, top;
+}
+
+/* ==========================================================================
+   2. MAIN APP SHELL CONTAINER
+   ========================================================================== */
+.store-container {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 28px;
+    background: linear-gradient(135deg, #ffffff 40%, var(--accent-neon) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: var(--transition-smooth);
+    cursor: default;
+}
+
+h1:hover {
+    transform: scale(1.03);
+    text-shadow: 0 0 30px rgba(244, 63, 94, 0.3);
+}
+
+/* ==========================================================================
+   3. INTEGRATED SEARCH CONSOLE MODULE
+   ========================================================================== */
+.search-box {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    max-width: 540px;
+    margin-bottom: 8px;
+}
+
+#movieName {
+    flex: 1;
+    padding: 14px 20px;
+    font-size: 1rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    color: var(--text-primary);
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+#movieName:focus {
+    border-color: var(--accent-neon);
+    box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.15);
+}
+
+#searchBtn {
+    padding: 14px 28px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--text-primary);
+    color: var(--bg-main);
+    box-shadow: 0 4px 14px rgba(255, 255, 255, 0.05);
+    transition: var(--transition-smooth);
+}
+
+#searchBtn:hover {
+    background-color: var(--accent-neon);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(244, 63, 94, 0.35);
+}
+
+#searchBtn:active {
+    transform: translateY(1px);
+}
+
+#status {
+    font-size: 0.95rem;
+    color: var(--accent-cyan);
+    margin-bottom: 32px;
+    min-height: 24px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   4. MOVIE METADATA CARD (Premium Side-by-Side Bento Curvature)
+   ========================================================================== */
+.movie-card {
+    background-color: var(--bg-surface);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 24px;
+    padding: 32px;
+    width: 100%;
+    display: flex;
+    gap: 32px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    transition: var(--transition-smooth);
+}
+
+.movie-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.7), 
+                0 0 30px rgba(244, 63, 94, 0.05);
+}
+
+/* Poster block frame box elements layout */
+.poster-wrapper {
+    flex: 1;
+    height: 340px;
+    background-color: var(--bg-card);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    transition: var(--transition-smooth);
+}
+
+.movie-card:hover .poster-wrapper {
+    transform: scale(0.98); /* Squeeze effect on outer frame box */
+}
+
+#poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+    background-color: #0c101f;
+}
+
+.movie-card:hover #poster {
+    transform: scale(1.05); /* Zoom effect on image node asset */
+}
+
+/* Right Content Info Cluster Panel Split Layout rules */
+.movie-details {
+    flex: 1.4;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    transition: var(--transition-smooth);
+}
+
+#title:hover {
+    color: var(--accent-neon);
+}
+
+/* Inline horizontal badges sequence spacing configuration */
+.badge-row {
+    display: flex;
+    gap: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    transition: var(--transition-smooth);
+}
+
+.badge-row:hover {
+    color: var(--text-primary);
+}
+
+/* Category structural tokens indicators formatting blueprint code */
+.genre-pill {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent-cyan);
+    background-color: rgba(56, 189, 248, 0.06);
+    border: 1px solid rgba(56, 189, 248, 0.1);
+    padding: 5px 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.genre-pill:hover {
+    background-color: var(--accent-cyan);
+    color: var(--bg-main);
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+}
+
+/* High contrast metrics feedback numeric data badge panels modules rules */
+.rating-badge {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent-star);
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.15);
+    padding: 6px 14px;
+    border-radius: 10px;
+    margin-bottom: auto; /* Aligns plot block box cleanly to the footer boundary base */
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.rating-badge:hover {
+    background: rgba(251, 191, 36, 0.15);
+    transform: scale(1.05);
+}
+
+/* Movie Plot Abstract Details block shell architecture elements text configurations */
+.plot-box {
+    width: 100%;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    transition: var(--transition-smooth);
+}
+
+.movie-card:hover .plot-box {
+    border-top-color: rgba(244, 63, 94, 0.15);
+}
+
+.plot-box h3 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    transition: var(--transition-smooth);
+}
+
+.plot-box h3:hover {
+    color: var(--accent-neon);
+}
+
+#plot {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+/* Responsive Adaptive Viewport adjustments scaling breaks configurations */
+@media (max-width: 680px) {
+    body {
+        padding: 40px 16px;
+    }
+    .movie-card {
+        flex-direction: column;
+        padding: 24px;
+        gap: 24px;
+    }
+    .poster-wrapper {
+        height: 280px;
+        width: 100%;
+    }
+    .movie-details {
+        align-items: center;
+        text-align: center;
+    }
+    .genre-pill, .rating-badge {
+        margin-bottom: 14px;
+    }
+}
